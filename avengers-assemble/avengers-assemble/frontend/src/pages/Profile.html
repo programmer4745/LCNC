@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Hero Profile</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>⚡ Avengers Assemble</h2>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+<a href="PostProject.html">Create Mission</a>
+<a href="ExploreProjects.html">Missions</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h1>Hero Profile</h1>
+
+<div id="profile" class="card"></div>
+
+</div>
+
+<script>
+
+const API="http://localhost:5000"
+
+async function loadProfile(){
+
+const res=await fetch(API+"/api/projects")
+
+const projects=await res.json()
+
+const profile=document.getElementById("profile")
+
+profile.innerHTML=""
+
+profile.innerHTML=`
+
+<h3>Hero Skills</h3>
+
+<p>Skills will appear when login system stores them.</p>
+
+<h3>Available Missions</h3>
+
+<p>Total Missions: ${projects.length}</p>
+
+`
+
+}
+
+loadProfile()
+
+</script>
+
+</body>
+
+</html>

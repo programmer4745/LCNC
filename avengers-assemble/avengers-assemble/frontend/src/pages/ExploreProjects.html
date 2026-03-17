@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Explore Missions</title>
+
+<link rel="stylesheet" href="../../public/css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>⚡ Avengers Assemble</h2>
+
+<div class="nav-links">
+
+<a href="../../public/index.html">Home</a>
+
+<a href="Register.html">Register</a>
+
+<a href="Login.html">Login</a>
+
+<a href="PostProject.html">Create Mission</a>
+
+<a href="ExploreProjects.html">Missions</a>
+
+</div>
+
+</div>
+
+
+<div class="container">
+
+<h1>Explore Missions</h1>
+
+<button class="btn" onclick="loadProjects()">Load Missions</button>
+
+<div id="projects"></div>
+
+</div>
+
+
+<script>
+
+const API="http://localhost:5000"
+
+
+async function loadProjects(){
+
+const res=await fetch(API+"/api/projects")
+
+const projects=await res.json()
+
+const container=document.getElementById("projects")
+
+container.innerHTML=""
+
+projects.forEach(project=>{
+
+const card=document.createElement("div")
+
+card.className="card"
+
+card.innerHTML=`
+
+<h3>${project.title}</h3>
+
+<p>${project.description}</p>
+
+<p><b>Skills:</b> ${project.requiredSkills.join(", ")}</p>
+
+<button class="btn" onclick="match('${project._id}')">
+⚡ Assemble Squad
+</button>
+
+`
+
+container.appendChild(card)
+
+})
+
+}
+
+
+async function match(id){
+
+const res=await fetch(API+"/api/team/match/"+id)
+
+const data=await res.json()
+
+let text="Matched Heroes:\n"
+
+data.matchedUsers.forEach(user=>{
+
+text+=user.name+" - "+user.skills.join(", ")+"\n"
+
+})
+
+alert(text)
+
+}
+
+</script>
+
+</body>
+
+</html>
